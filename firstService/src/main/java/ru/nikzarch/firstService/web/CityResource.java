@@ -12,6 +12,8 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.Context;
+import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import ru.nikzarch.firstService.dto.CityCreateRequestDto;
@@ -41,6 +43,9 @@ public class CityResource {
     @Inject
     CityMapper mapper;
 
+    @Context
+    HttpHeaders headers;
+
     @GET
     public Response getCities(@QueryParam("page") String pageRaw,
                               @QueryParam("pageSize") String pageSizeRaw,
@@ -55,7 +60,7 @@ public class CityResource {
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     public Response createCity(CityCreateRequestDto request) {
-        requestValidator.validate(request);
+        requestValidator.validate(request, headers);
         return Response.status(Response.Status.CREATED).entity(cityService.create(request)).build();
     }
 

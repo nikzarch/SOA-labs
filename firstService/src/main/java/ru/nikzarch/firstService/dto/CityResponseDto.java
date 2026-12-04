@@ -1,7 +1,7 @@
 package ru.nikzarch.firstService.dto;
 
+import jakarta.json.bind.annotation.JsonbDateFormat;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -9,6 +9,9 @@ import lombok.Setter;
 import ru.nikzarch.firstService.model.Climate;
 import ru.nikzarch.firstService.model.Government;
 import ru.nikzarch.firstService.model.StandardOfLiving;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Setter
 @Getter
@@ -39,7 +42,8 @@ public class CityResponseDto  {
     @Valid
     private HumanDto governor;
 
-    private String creationDate;
+    @JsonbDateFormat("yyyy-MM-dd'T'HH:mm:ss")
+    private LocalDateTime creationDate;
 
 
 }

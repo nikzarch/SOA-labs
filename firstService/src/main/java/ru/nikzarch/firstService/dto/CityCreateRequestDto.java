@@ -6,15 +6,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.Setter;
-import ru.nikzarch.firstService.model.Climate;
-import ru.nikzarch.firstService.model.Government;
-import ru.nikzarch.firstService.model.StandardOfLiving;
 
 @Getter
 @Setter
 public class CityCreateRequestDto {
     @NotNull(message = "{validation.name.required}")
-    @Size(min = 1, max = 255, message = "{validation.name.required}")
+    @Size(min = 1, message = "{validation.name.required}")
     private String name;
 
     @Valid
@@ -32,12 +29,12 @@ public class CityCreateRequestDto {
     private Double metersAboveSeaLevel;
 
     @NotNull(message = "{validation.climate.required}")
-    private Climate climate;
+    private String climate;
 
     @NotNull(message = "{validation.government.required}")
-    private Government government;
+    private String government;
 
-    private StandardOfLiving standardOfLiving;
+    private String standardOfLiving;
 
     @Valid
     @NotNull(message = "{validation.governor.required}")
