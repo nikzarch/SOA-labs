@@ -5,9 +5,11 @@
             <subsystem name="logging"/>
             <subsystem name="jpa"/>
         </exclude-subsystems>
-        <exclusions>
-            <module name="jakarta.persistence.api"/>
-            <module name="org.hibernate"/>
-        </exclusions>
     </deployment>
+    <sub-deployment name="secondService.war">
+        <exclude-subsystems>
+            <subsystem name="logging"/>
+            <subsystem name="jpa"/>
+        </exclude-subsystems>
+    </sub-deployment>
 </jboss-deployment-structure>

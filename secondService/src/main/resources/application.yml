@@ -1,3 +1,0 @@
-additionalProps:
-  firstUrl: "${FIRST_SERVICE_URL:https://localhost:16555/cities}"
-

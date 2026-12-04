@@ -1,0 +1,8 @@
+if (outcome != success) of /subsystem=ejb3/strict-max-bean-instance-pool=second-service-pool:read-resource
+    /subsystem=ejb3/strict-max-bean-instance-pool=second-service-pool:add(max-pool-size=${second.pool.max:24},timeout=${second.pool.timeout:5},timeout-unit=SECONDS)
+end-if
+/subsystem=ejb3/strict-max-bean-instance-pool=second-service-pool:write-attribute(name=max-pool-size,value=${second.pool.max:24})
+/subsystem=ejb3/strict-max-bean-instance-pool=second-service-pool:write-attribute(name=timeout,value=${second.pool.timeout:5})
+/subsystem=ejb3:write-attribute(name=default-slsb-instance-pool,value=second-service-pool)
+/subsystem=ejb3:write-attribute(name=statistics-enabled,value=true)
+reload

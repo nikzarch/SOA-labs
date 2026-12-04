@@ -24,7 +24,8 @@ dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
-    runtimeOnly 'org.postgresql:postgresql'
+    compileOnly project(':secondService:contract')
+    testImplementation project(':secondService:contract')
 
     compileOnly 'org.projectlombok:lombok:1.18.46'
     annotationProcessor 'org.projectlombok:lombok:1.18.46'
@@ -39,7 +40,29 @@ test {
     useJUnitPlatform()
 }
 
-bootWar {
+tasks.named('bootWar') {
+    enabled = false
+}
+
+war {
     archiveFileName = 'secondService.war'
 }
 
+def ejbJar = project(':secondService:ejb').layout.buildDirectory.file('libs/secondService-ejb.jar')
+def contractJar = project(':secondService:contract').layout.buildDirectory.file('libs/secondService-contract.jar')
+
+tasks.register('ear', Zip) {
+    dependsOn tasks.named('war'), ':secondService:ejb:jar', ':secondService:contract:jar'
+    archiveFileName = 'secondService.ear'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from(tasks.named('war').flatMap { it.archiveFile })
+    from(ejbJar)
+    from(contractJar) {
+        into 'lib'
+    }
+    from('src/main/ear')
+}
+
+tasks.named('assemble') {
+    dependsOn tasks.named('ear')
+}

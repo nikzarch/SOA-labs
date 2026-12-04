@@ -1,2 +1,3 @@
 rootProject.name = 'SOALab'
 include('firstService','secondService')
+include('secondService:contract', 'secondService:ejb')

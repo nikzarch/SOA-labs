@@ -1,13 +1,15 @@
 package com.truskovski.config;
 
+import com.truskovski.service.SpecialOperationsRemote;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.jndi.JndiTemplate;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
-import org.springframework.web.client.RestTemplate;
+
+import javax.naming.NamingException;
 
 import java.util.List;
 import java.util.Locale;
@@ -33,10 +35,9 @@ public class AppConf {
     }
 
     @Bean
-    public RestTemplate restTemplate() {
-        var factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(3000);
-        factory.setReadTimeout(5000);
-        return new RestTemplate(factory);
+    public SpecialOperationsRemote specialOperationsRemote() throws NamingException {
+        String name = "java:app/secondService-ejb/SpecialOperationsBean!"
+                + SpecialOperationsRemote.class.getName();
+        return new JndiTemplate().lookup(name, SpecialOperationsRemote.class);
     }
 }
