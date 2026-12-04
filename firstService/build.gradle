@@ -1,58 +1,29 @@
-plugins {
-    id "java"
-    id "war"
+plugins { id 'base' }
+
+allprojects {
+    group = 'ru.nikzarch'
+    version = '1.0.0'
+    repositories { mavenCentral() }
 }
-
-group = "ru.nikzarch"
-version = "1.0.0"
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+subprojects {
+    plugins.withType(JavaPlugin).configureEach {
+        java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+            options.release = 21
+        }
+        tasks.withType(Test).configureEach { useJUnitPlatform() }
     }
 }
+evaluationDependsOn(':ejb')
+evaluationDependsOn(':web')
 
-repositories {
-    mavenCentral()
+tasks.register('ear', Zip) {
+    archiveFileName = 'firstService.ear'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from(project(':ejb').tasks.named('jar'))
+    from(project(':web').tasks.named('war'))
+    into('lib') { from(project(':ejb').tasks.named('apiJar')) }
+    from('src/main/application')
 }
-
-ext {
-    wildflyVersion = "41.0.1.Final"
-    jakartaDataVersion = "1.0.2"
-    postgresqlVersion = "42.7.14"
-}
-
-dependencies {
-    implementation "jakarta.enterprise:jakarta.enterprise.cdi-api:5.0.0"
-    implementation "jakarta.ws.rs:jakarta.ws.rs-api:4.0.0"
-    implementation "jakarta.persistence:jakarta.persistence-api:3.2.0"
-    implementation "jakarta.transaction:jakarta.transaction-api:2.0.1"
-    implementation "jakarta.validation:jakarta.validation-api:3.1.1"
-    implementation "org.mapstruct:mapstruct:1.6.3"
-
-    implementation "jakarta.data:jakarta.data-api:${jakartaDataVersion}"
-    implementation "org.hibernate.orm:hibernate-core:7.1.36.Final"
-    compileOnly "jakarta.json.bind:jakarta.json.bind-api:3.0.1"
-    runtimeOnly "org.postgresql:postgresql:${postgresqlVersion}"
-
-    compileOnly "org.projectlombok:lombok:1.18.36"
-
-    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
-    annotationProcessor "org.hibernate.orm:hibernate-processor:7.1.36.Final"
-    annotationProcessor "org.projectlombok:lombok:1.18.36"
-    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
-
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = "UTF-8"
-    options.release = 21
-}
-
-tasks.withType(Test).configureEach {
-    useJUnitPlatform()
-}
-
-war {
-    archiveFileName = "ROOT.war"
-}
+tasks.named('assemble') { dependsOn tasks.named('ear') }

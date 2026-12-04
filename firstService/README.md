@@ -1,0 +1,1 @@
+сборка gradle clean test assemble

@@ -1,0 +1,2 @@
+rootProject.name = 'firstService'
+include 'ejb', 'web'

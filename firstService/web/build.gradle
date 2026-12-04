@@ -1,0 +1,6 @@
+plugins { id 'war' }
+dependencies {
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'
+    compileOnly project(path: ':ejb', configuration: 'remoteApi')
+}
+war { archiveFileName = 'ROOT.war' }

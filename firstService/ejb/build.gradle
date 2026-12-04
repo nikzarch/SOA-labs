@@ -1,0 +1,46 @@
+plugins { id 'java' }
+
+sourceSets {
+    api { java.srcDir 'src/api/java' }
+    main {
+        compileClasspath += sourceSets.api.output
+        runtimeClasspath += sourceSets.api.output
+    }
+    test {
+        compileClasspath += sourceSets.api.output
+        runtimeClasspath += sourceSets.api.output
+    }
+}
+configurations {
+    remoteApi {
+        canBeConsumed = true
+        canBeResolved = false
+    }
+}
+def eeApi = 'jakarta.platform:jakarta.jakartaee-api:11.0.0'
+def hibernateVersion = providers.gradleProperty('hibernateVersion').getOrElse('7.4.5.Final')
+
+dependencies {
+    apiCompileOnly eeApi
+    apiCompileOnly 'org.projectlombok:lombok:1.18.36'
+    apiAnnotationProcessor 'org.projectlombok:lombok:1.18.36'
+    compileOnly eeApi
+    compileOnly "jakarta.data:jakarta.data-api:1.0.2"
+    compileOnly "org.hibernate.orm:hibernate-core:${hibernateVersion}"
+    compileOnly 'org.mapstruct:mapstruct:1.6.3'
+    compileOnly 'org.projectlombok:lombok:1.18.36'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+    annotationProcessor "org.hibernate.orm:hibernate-processor:${hibernateVersion}"
+    annotationProcessor 'org.projectlombok:lombok:1.18.36'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+    testImplementation eeApi
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.register('apiJar', Jar) {
+    archiveFileName = 'city-api.jar'
+    from sourceSets.api.output
+}
+artifacts { remoteApi tasks.named('apiJar') }
+tasks.named('jar') { archiveFileName = 'city-ejb.jar' }

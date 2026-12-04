@@ -208,6 +208,7 @@
                 <bean-instance-pools>
                     <strict-max-pool name="slsb-strict-max-pool" derive-size="from-worker-pools" instance-acquisition-timeout="5" instance-acquisition-timeout-unit="MINUTES"/>
                     <strict-max-pool name="mdb-strict-max-pool" derive-size="from-cpu-count" instance-acquisition-timeout="5" instance-acquisition-timeout-unit="MINUTES"/>
+                    <strict-max-pool name="city-pool" max-pool-size="${city.ejb.pool.max:32}" instance-acquisition-timeout="10" instance-acquisition-timeout-unit="SECONDS"/>
                 </bean-instance-pools>
             </pools>
             <caches>
@@ -236,7 +237,7 @@
                 <application-security-domain name="other" security-domain="ApplicationDomain"/>
             </application-security-domains>
             <default-missing-method-permissions-deny-access value="true"/>
-            <statistics enabled="${wildfly.ejb3.statistics-enabled:${wildfly.statistics-enabled:false}}"/>
+            <statistics enabled="true"/>
             <log-system-exceptions value="true"/>
         </subsystem>
         <subsystem xmlns="urn:wildfly:elytron:19.0" final-providers="combined-providers" disallowed-providers="OracleUcrypto">
