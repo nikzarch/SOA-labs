@@ -16,8 +16,8 @@ final class CityServiceDiscovery {
             return URI.create(directUrl);
         }
 
-        String consulUrl = setting("CONSUL_HTTP_ADDR", "http://127.0.0.1:8500");
-        String serviceName = setting("CONSUL_FIRST_SERVICE_NAME", "firstService");
+        String consulUrl = setting("CONSUL_URL", setting("CONSUL_HTTP_ADDR", "http://127.0.0.1:8500"));
+        String serviceName = setting("CONSUL_FIRST_SERVICE_NAME", "first-service");
         String encodedName = URLEncoder.encode(serviceName, StandardCharsets.UTF_8).replace("+", "%20");
         URI lookup = URI.create(consulUrl.replaceFirst("/+$", "")
                 + "/v1/health/service/" + encodedName + "?passing=true");
@@ -29,8 +29,13 @@ final class CityServiceDiscovery {
                     address = instance.getJsonObject("Node").getString("Address");
                 }
                 int port = service.getInt("Port", 0);
-                if (!address.isBlank() && port > 0 && port <= 65535) {
-                    var endpoint = new URI(setting("FIRST_SERVICE_SCHEME", "https"), null,
+                JsonObject metadata = service.getJsonObject("Meta");
+                String scheme = metadata == null ? "" : metadata.getString("scheme", "");
+                if (scheme.isBlank()) {
+                    scheme = setting("FIRST_SERVICE_SCHEME", "http");
+                }
+                if (isHttp(scheme) && !address.isBlank() && port > 0 && port <= 65535) {
+                    var endpoint = new URI(scheme, null,
                             address, port, setting("FIRST_SERVICE_PATH", "/cities"), null, null);
                     if (endpoint.getHost() != null) {
                         return endpoint;
@@ -39,6 +44,10 @@ final class CityServiceDiscovery {
             }
         }
         throw new IOException("No passing city service instance in Consul");
+    }
+
+    private boolean isHttp(String scheme) {
+        return "http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme);
     }
 
     private String setting(String key, String fallback) {
