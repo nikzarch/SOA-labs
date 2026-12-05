@@ -20,10 +20,14 @@ final class CityServiceDiscovery {
         String consulUrl = setting("CONSUL_URL", setting("CONSUL_HTTP_ADDR", "http://127.0.0.1:8500"));
         String serviceName = setting("CONSUL_FIRST_SERVICE_NAME", "first-service");
         String encodedName = URLEncoder.encode(serviceName, StandardCharsets.UTF_8).replace("+", "%20");
-        URI lookup = URI.create(consulUrl.replaceFirst("/+$", "")
-                + "/v1/health/service/" + encodedName + "?passing=true");
+        String lookupUrl = consulUrl.replaceFirst("/+$", "") + "/v1/health/service/" + encodedName;
+        String token = System.getenv("CONSUL_HTTP_TOKEN");
+        var response = http.get(URI.create(lookupUrl + "?passing=true"), token);
+        if (response instanceof JsonArray passingInstances && passingInstances.isEmpty()) {
+            response = http.get(URI.create(lookupUrl), token);
+        }
 
-        if (http.get(lookup, System.getenv("CONSUL_HTTP_TOKEN")) instanceof JsonArray instances) {
+        if (response instanceof JsonArray instances) {
             for (var instance : instances.getValuesAs(JsonObject.class)) {
                 JsonObject service = instance.getJsonObject("Service");
                 String address = service.getString("Address", "");
@@ -45,7 +49,7 @@ final class CityServiceDiscovery {
                 }
             }
         }
-        throw new IOException("No passing city service instance in Consul");
+        throw new IOException("No usable city service instance in Consul");
     }
 
     private boolean isHttp(String scheme) {

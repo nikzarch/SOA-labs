@@ -61,6 +61,9 @@ tasks.register('ear', Zip) {
     from(contractJar) {
         into 'lib'
     }
+    from({ project(':secondService:ejb').configurations.earLibraries }) {
+        into 'lib'
+    }
     from('src/main/ear')
 }
 

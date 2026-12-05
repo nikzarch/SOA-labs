@@ -3,6 +3,7 @@ package com.truskovski.service;
 import com.truskovski.controller.exceptions.CitesEmptyException;
 import com.truskovski.controller.exceptions.UnreachableServiceException;
 import com.truskovski.model.dto.RouteLength;
+import jakarta.annotation.PreDestroy;
 import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.Remote;
 import jakarta.ejb.Stateless;
@@ -20,10 +21,14 @@ import java.net.URISyntaxException;
 @Stateless
 @Remote(SpecialOperationsRemote.class)
 @PermitAll
-@TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
 public class SpecialOperationsBean implements SpecialOperationsRemote {
     private final JsonHttpClient http = new JsonHttpClient();
     private final CityServiceDiscovery discovery = new CityServiceDiscovery();
+
+    @PreDestroy
+    void closeHttpClient() {
+        http.close();
+    }
 
     @Override
     public RouteLength routeToLargest() {

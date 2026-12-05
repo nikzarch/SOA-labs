@@ -12,8 +12,20 @@ java {
     }
 }
 
+configurations {
+    earLibraries {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+    implementation.extendsFrom(earLibraries)
+}
+
 dependencies {
     implementation project(':secondService:contract')
+    earLibraries 'org.apache.httpcomponents.client5:httpclient5:5.5.2'
+    constraints {
+        earLibraries 'org.slf4j:slf4j-api:2.0.18'
+    }
     compileOnly 'jakarta.ejb:jakarta.ejb-api:4.0.1'
     compileOnly 'jakarta.annotation:jakarta.annotation-api:2.1.1'
     compileOnly 'jakarta.json:jakarta.json-api:2.1.3'
