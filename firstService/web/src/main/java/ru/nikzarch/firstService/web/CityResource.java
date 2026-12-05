@@ -16,7 +16,7 @@ import jakarta.ws.rs.core.Response;
 import ru.nikzarch.firstService.dto.CityCreateRequestDto;
 import ru.nikzarch.firstService.dto.CityPatchRequestDto;
 
-import ru.nikzarch.firstService.service.CityRemote;
+import ru.nikzarch.firstService.service.CityBusinessRemote;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,8 +24,8 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 @RequestScoped
 public class CityResource {
-    @EJB(lookup = "java:app/city-ejb/CityBean!ru.nikzarch.firstService.service.CityRemote")
-    private CityRemote business;
+    @EJB(lookup = "java:app/city-ejb/CityBusinessBean!ru.nikzarch.firstService.service.CityBusinessRemote")
+    private CityBusinessRemote business;
 
     @GET
     public Response getCities(@QueryParam("page") String pageRaw,

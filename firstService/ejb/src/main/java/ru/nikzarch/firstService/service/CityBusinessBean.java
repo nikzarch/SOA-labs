@@ -1,9 +1,6 @@
 package ru.nikzarch.firstService.service;
 
-import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.Stateless;
-import jakarta.ejb.TransactionAttribute;
-import jakarta.ejb.TransactionAttributeType;
 import jakarta.inject.Inject;
 import ru.nikzarch.firstService.dto.*;
 import ru.nikzarch.firstService.error.ApiException;
@@ -12,14 +9,16 @@ import ru.nikzarch.firstService.repository.CityRepository;
 
 import java.util.List;
 
-@Stateless(name = "CityBean")
-@TransactionAttribute(TransactionAttributeType.REQUIRED)
-@PermitAll
-public class CityBean implements CityRemote {
-    @Inject CityRepository repository;
-    @Inject CityMapper mapper;
-    @Inject CityQueryService queryService;
-    @Inject RequestValidator requestValidator;
+@Stateless(name = "CityBusinessBean")
+public class CityBusinessBean implements CityBusinessRemote {
+    @Inject
+    CityRepository repository;
+    @Inject
+    CityMapper mapper;
+    @Inject
+    CityQueryService queryService;
+    @Inject
+    RequestValidator requestValidator;
 
     @Override
     public CityPageDto findCities(String page, String pageSize, List<String> filters, List<String> orderedBy) {

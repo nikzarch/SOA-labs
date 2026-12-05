@@ -4,6 +4,7 @@ import jakarta.ejb.ApplicationException;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
+import java.io.Serializable;
 import java.util.List;
 
 @ApplicationException(rollback = true)
@@ -41,5 +42,5 @@ public class ApiException extends RuntimeException {
         );
     }
 
-    public record FieldError(String field, String message) implements java.io.Serializable {}
+    public record FieldError(String field, String message) implements Serializable {}
 }

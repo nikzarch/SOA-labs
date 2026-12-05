@@ -4,7 +4,7 @@
                xmlns:p="urn:ejb-pool:1.0" version="4.0">
     <assembly-descriptor>
         <p:pool>
-            <ejb-name>CityBean</ejb-name>
+            <ejb-name>CityBusinessBean</ejb-name>
             <p:bean-instance-pool-ref>city-pool</p:bean-instance-pool-ref>
         </p:pool>
     </assembly-descriptor>

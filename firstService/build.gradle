@@ -23,7 +23,6 @@ subprojects {
             options.encoding = 'UTF-8'
             options.release = 21
         }
-
         tasks.withType(Test).configureEach {
             useJUnitPlatform()
         }
@@ -31,10 +30,9 @@ subprojects {
 }
 
 dependencies {
-    deploy project(path: ':ejb', configuration: 'archives')
+    deploy project(':ejb')
     deploy project(path: ':web', configuration: 'archives')
-
-    earlib project(path: ':ejb', configuration: 'remoteApi')
+    earlib project(':common')
 }
 
 ear {

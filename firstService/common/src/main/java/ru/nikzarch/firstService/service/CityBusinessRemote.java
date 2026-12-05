@@ -5,7 +5,7 @@ import ru.nikzarch.firstService.dto.*;
 import java.util.List;
 
 @Remote
-public interface CityRemote {
+public interface CityBusinessRemote {
     CityPageDto findCities(String page, String pageSize, List<String> filters, List<String> orderedBy);
     CityResponseDto create(CityCreateRequestDto request);
     CityResponseDto get(String id);

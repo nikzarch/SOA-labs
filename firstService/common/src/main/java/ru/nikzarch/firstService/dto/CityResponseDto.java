@@ -1,36 +1,51 @@
 package ru.nikzarch.firstService.dto;
 
+import jakarta.json.bind.annotation.JsonbDateFormat;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Positive;
-import java.io.Serializable;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import ru.nikzarch.firstService.model.Climate;
 import ru.nikzarch.firstService.model.Government;
 import ru.nikzarch.firstService.model.StandardOfLiving;
 
-@Getter
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Setter
-public class CityPatchRequestDto implements Serializable {
+@Getter
+public class CityResponseDto implements Serializable {
     private static final long serialVersionUID = 1L;
-    @Size(min = 1, message = "{validation.name.required}")
+
+    private Integer id;
+
+    @Size(min = 1)
     private String name;
 
     @Valid
-    private CoordinatesPatchDto coordinates;
+    private CoordinatesDto coordinates;
 
-    @Positive(message = "{validation.area.positive}")
+    @Positive
     private Long area;
 
-    @Positive(message = "{validation.population.positive}")
+    @Positive
     private Long population;
 
     private Double metersAboveSeaLevel;
+
     private Climate climate;
+
     private Government government;
+
     private StandardOfLiving standardOfLiving;
 
     @Valid
     private HumanDto governor;
+
+    @JsonbDateFormat("yyyy-MM-dd'T'HH:mm:ss")
+    private LocalDateTime creationDate;
+
+
 }

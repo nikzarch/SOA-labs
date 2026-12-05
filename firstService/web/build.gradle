@@ -1,6 +1,16 @@
-plugins { id 'war' }
-dependencies {
-    compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'
-    compileOnly project(path: ':ejb', configuration: 'remoteApi')
+plugins {
+    id 'war'
 }
-war { archiveFileName = 'ROOT.war' }
+
+dependencies {
+    compileOnly project(':common')
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:11.0.0'
+
+    implementation('org.kiwiproject:consul-client:1.12.2:shaded') {
+        transitive = false
+    }
+}
+
+war {
+    archiveFileName = 'ROOT.war'
+}

@@ -4,9 +4,11 @@ import jakarta.validation.constraints.DecimalMin;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.io.Serializable;
+
 @Getter
 @Setter
-public class CoordinatesPatchDto implements java.io.Serializable {
+public class CoordinatesPatchDto implements Serializable {
     private static final long serialVersionUID = 1L;
     private Integer x;
 
