@@ -3,7 +3,7 @@ package ru.nikzarch.firstService.dto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Positive;
-import java.io.Serializable
+import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
 import ru.nikzarch.firstService.model.Climate;

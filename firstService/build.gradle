@@ -1,29 +1,52 @@
-plugins { id 'base' }
+plugins {
+    id 'ear'
+}
 
 allprojects {
     group = 'ru.nikzarch'
     version = '1.0.0'
-    repositories { mavenCentral() }
+
+    repositories {
+        mavenCentral()
+    }
 }
+
 subprojects {
     plugins.withType(JavaPlugin).configureEach {
-        java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
+
         tasks.withType(JavaCompile).configureEach {
             options.encoding = 'UTF-8'
             options.release = 21
         }
-        tasks.withType(Test).configureEach { useJUnitPlatform() }
+
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+        }
     }
 }
-evaluationDependsOn(':ejb')
-evaluationDependsOn(':web')
 
-tasks.register('ear', Zip) {
-    archiveFileName = 'firstService.ear'
-    destinationDirectory = layout.buildDirectory.dir('libs')
-    from(project(':ejb').tasks.named('jar'))
-    from(project(':web').tasks.named('war'))
-    into('lib') { from(project(':ejb').tasks.named('apiJar')) }
-    from('src/main/application')
+dependencies {
+    deploy project(path: ':ejb', configuration: 'archives')
+    deploy project(path: ':web', configuration: 'archives')
+
+    earlib project(path: ':ejb', configuration: 'remoteApi')
 }
-tasks.named('assemble') { dependsOn tasks.named('ear') }
+
+ear {
+    archiveFileName = 'first-service.ear'
+    libDirName = 'lib'
+
+    deploymentDescriptor {
+        version = '11'
+        applicationName = 'first-service'
+        libraryDirectory = 'lib'
+
+        module('city-ejb.jar', 'ejb')
+        webModule('ROOT.war', '/')
+    }
+}
