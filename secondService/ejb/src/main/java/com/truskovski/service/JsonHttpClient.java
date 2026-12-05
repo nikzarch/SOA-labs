@@ -8,7 +8,8 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 
 final class JsonHttpClient {
-    JsonValue get(URI uri, String consulToken) throws IOException {
+
+    public JsonValue get(URI uri, String consulToken) throws IOException {
         String scheme = uri.getScheme();
         if (!("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
                 || uri.getHost() == null) {

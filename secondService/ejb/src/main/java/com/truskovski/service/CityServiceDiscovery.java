@@ -10,7 +10,8 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 final class CityServiceDiscovery {
-    URI resolve(JsonHttpClient http) throws IOException, URISyntaxException {
+
+    public URI resolve(JsonHttpClient http) throws IOException, URISyntaxException {
         String directUrl = System.getenv("FIRST_SERVICE_URL");
         if (directUrl != null && !directUrl.isBlank()) {
             return URI.create(directUrl);
@@ -21,6 +22,7 @@ final class CityServiceDiscovery {
         String encodedName = URLEncoder.encode(serviceName, StandardCharsets.UTF_8).replace("+", "%20");
         URI lookup = URI.create(consulUrl.replaceFirst("/+$", "")
                 + "/v1/health/service/" + encodedName + "?passing=true");
+
         if (http.get(lookup, System.getenv("CONSUL_HTTP_TOKEN")) instanceof JsonArray instances) {
             for (var instance : instances.getValuesAs(JsonObject.class)) {
                 JsonObject service = instance.getJsonObject("Service");
