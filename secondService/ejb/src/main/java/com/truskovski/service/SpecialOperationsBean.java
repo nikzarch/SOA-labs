@@ -5,10 +5,7 @@ import com.truskovski.controller.exceptions.UnreachableServiceException;
 import com.truskovski.model.dto.RouteLength;
 import jakarta.annotation.PreDestroy;
 import jakarta.annotation.security.PermitAll;
-import jakarta.ejb.Remote;
-import jakarta.ejb.Stateless;
-import jakarta.ejb.TransactionAttribute;
-import jakarta.ejb.TransactionAttributeType;
+import jakarta.ejb.*;
 import jakarta.json.JsonArray;
 import jakarta.json.JsonException;
 import jakarta.json.JsonObject;
@@ -19,7 +16,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 @Stateless
-@Remote(SpecialOperationsRemote.class)
+@Local(SpecialOperationsRemote.class)
 @PermitAll
 public class SpecialOperationsBean implements SpecialOperationsRemote {
     private final JsonHttpClient http = new JsonHttpClient();
