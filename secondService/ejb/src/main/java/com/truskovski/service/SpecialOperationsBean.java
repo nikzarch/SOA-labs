@@ -16,7 +16,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 @Stateless
-@Local(SpecialOperationsRemote.class)
+@Remote(SpecialOperationsRemote.class)
 @PermitAll
 public class SpecialOperationsBean implements SpecialOperationsRemote {
     private final JsonHttpClient http = new JsonHttpClient();
