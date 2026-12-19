@@ -1,10 +1,10 @@
 package ru.nikzarch.firstService.service;
 
-import jakarta.ejb.Remote;
+import jakarta.ejb.Local;
 import ru.nikzarch.firstService.dto.*;
 import java.util.List;
 
-@Remote
+@Local
 public interface CityBusinessRemote {
     CityPageDto findCities(String page, String pageSize, List<String> filters, List<String> orderedBy);
     CityResponseDto create(CityCreateRequestDto request);
