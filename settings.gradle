@@ -1,3 +1,4 @@
 rootProject.name = 'SOALab'
 includeBuild('firstService')
 include('secondService', 'secondService:contract', 'secondService:ejb')
+include('autoscaler')
